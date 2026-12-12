@@ -8,9 +8,9 @@
 
 ## Начать практикум
 
-1. Скачайте [блокнот ML_Start_Colab.ipynb](ML_Start_Colab.ipynb) и [готовый датасет Exam_Synthetic.csv](Exam_Synthetic.csv).
-2. Откройте [Google Colab](https://colab.research.google.com/), выберите «Файл» → «Загрузить блокнот» и загрузите скачанный файл.
-3. Выполняйте ячейки сверху вниз. При запуске ячейки с данными Colab предложит выбрать файл CSV, если его ещё нет в рабочей директории. Выберите скачанный датасет. Таблица загружается через `pd.read_csv()`.
+1. Откройте [готовый блокнот в Google Colab](https://colab.research.google.com/drive/1I3DJLy4NTHTsEdmrWbExwwgxPVMYc4hv).
+2. Выполняйте ячейки сверху вниз. Таблица автоматически загружается по ссылке через `pd.read_csv()`.
+3. При сбое загрузки используйте [CSV-файл](https://drive.google.com/file/d/1FMIhyxMhHoHa-FbRH4RJc9hiBuB-CRTa/view) из папки материалов и выберите его по запросу Colab.
 
 Для работы достаточно базового знания Python. Если интернет недоступен, скачайте [автономную HTML-демонстрацию](demo/ML_Start_Offline.html) и откройте её в браузере.
 
