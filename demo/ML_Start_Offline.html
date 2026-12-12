@@ -20,8 +20,10 @@ code{font-size:.92em;color:#145b44}
 <p>В <a href="https://colab.research.google.com/">Google Colab</a>
 выберите <strong>Файл → Загрузить блокнот</strong> и откройте этот
 <code>.ipynb</code>. Запускайте ячейки сверху вниз через
-<strong>Shift+Enter</strong>. В Colab не нужно загружать CSV отдельно.
-Для занятия в классе основной маршрут — шаги 1–6.</p>
+<strong>Shift+Enter</strong>. Скачайте также файл
+<code>Exam_Synthetic.csv</code> из папки материалов. При запуске первой
+ячейки с данными Colab предложит выбрать этот файл, если он ещё не
+загружен. Для занятия в классе основной маршрут — шаги 1–6.</p>
 
 <h2 id="посмотрим-на-данные">1. Посмотрим на данные</h2>
 <p>Одна строка — один вымышленный ученик. Три признака известны за
@@ -62,10 +64,11 @@ code{font-size:.92em;color:#145b44}
 </tbody>
 </table>
 <p>Число 29 взято из формата пробника, описанного в исходном отчёте.
-Строки независимы от отчёта и сгенерированы с нуля. У показателей есть
-общий скрытый фактор подготовки, а исход зависит от нескольких признаков
-и случайных отклонений. Условие прохождения встроено в симуляцию и не
-соответствует шкале реального ЕГЭ.</p>
+Строки заранее сгенерированы с нуля и сохранены в CSV; данные реальных
+учеников в таблице отсутствуют. У показателей есть общий скрытый фактор
+подготовки, а исход зависит от нескольких признаков и случайных
+отклонений. Условие прохождения встроено в симуляцию и не соответствует
+шкале реального ЕГЭ.</p>
 
 <details><summary>Код этой ячейки</summary><pre>from IPython.display import display
 import matplotlib.pyplot as plt
@@ -75,26 +78,20 @@ import pandas as pd
 from sklearn.metrics import accuracy_score, confusion_matrix
 from sklearn.model_selection import train_test_split
 from sklearn.tree import DecisionTreeClassifier, plot_tree</pre></details>
-<details><summary>Код этой ячейки</summary><pre># Готовая генерация вымышленных данных. Запустите ячейку целиком.
-rng = np.random.default_rng(2030)
-n = 600
-readiness = rng.normal(size=n)
-attendance = np.clip(np.rint(78 + 10 * readiness + rng.normal(0, 12, n)), 30, 100).astype(int)
-homework = np.clip(np.rint(13 + 3.5 * readiness + rng.normal(0, 3, n)), 0, 20).astype(int)
-mock = np.clip(np.rint(15 + 4.6 * readiness + rng.normal(0, 3.5, n)), 0, 29).astype(int)
-final_score = 3 + 0.5 * mock + 0.28 * homework + 0.035 * attendance + rng.normal(0, 3.4, n)
-data = pd.DataFrame({
-    &quot;student_alias&quot;: [f&quot;Ученик {index:03d}&quot; for index in range(1, n + 1)],
-    &quot;attendance_pct&quot;: attendance,
-    &quot;homework_done&quot;: homework,
-    &quot;mock_score&quot;: mock,
-    &quot;passed&quot;: (final_score &gt;= 16.5).astype(int),
-})
+<details><summary>Код этой ячейки</summary><pre>from pathlib import Path
+
+# Если CSV ещё не загружен в Colab, выберите его на компьютере.
+if not Path(&quot;Exam_Synthetic.csv&quot;).exists():
+    from google.colab import files
+    files.upload()
+
+data = pd.read_csv(&quot;Exam_Synthetic.csv&quot;)
 
 display(data.head())
 print(&quot;Строк:&quot;, len(data))
 print(&quot;Пропуски:&quot;, data.isna().sum().sum())
-display(data[&quot;passed&quot;].value_counts().rename(index={0: &quot;Не сдал&quot;, 1: &quot;Сдал&quot;}))</pre></details>
+display(data[&quot;passed&quot;].value_counts().rename(index={0: &quot;Не сдал&quot;, 1: &quot;Сдал&quot;}))
+</pre></details>
 <table class="dataframe">
   <thead>
     <tr style="text-align: right;">
@@ -174,7 +171,8 @@ display(data[&quot;passed&quot;].value_counts().rename(index={0: &quot;Не сд
 <pre class="result">Строк: 600
 Пропуски: 0
 </pre>
-<p><code>head()</code> показывает первые пять строк,
+<p><code>pd.read_csv()</code> загружает таблицу из CSV в объект
+DataFrame. <code>head()</code> показывает первые пять строк,
 <code>isna().sum().sum()</code> считает пропуски по всей таблице, а
 <code>value_counts()</code> показывает баланс классов.</p>
 <p><strong>Обсудите:</strong> можно ли добавить итоговый балл этого же
