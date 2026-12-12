@@ -19,6 +19,7 @@
 | Материал | Для чего нужен |
 | --- | --- |
 | [Презентация (PDF)](slides/ML_Start_Slides.pdf) · [PowerPoint (PPTX)](slides/ML_Start_Slides.pptx) | Выступление, объяснение алгоритма и обсуждение результатов |
+| [Критерий Джини (PDF)](slides/ML_Start_Gini_Appendix.pdf) · [PowerPoint (PPTX)](slides/ML_Start_Gini_Appendix.pptx) | Дополнительное объяснение критерия и выбора разбиений |
 | [Практикум (IPYNB)](ML_Start_Colab.ipynb) | Обучение и визуализация дерева решений в Google Colab |
 | [Датасет (CSV)](Exam_Synthetic.csv) | 600 синтетических записей об условном экзамене |
 | [Методические рекомендации (PDF)](materials/ML_Start_Teacher_Guide.pdf) | Сценарий, ответы, адаптация для урока на 45 минут |
